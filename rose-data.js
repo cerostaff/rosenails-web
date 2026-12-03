@@ -5,7 +5,7 @@ window.RoseData = {
   sedes: [
     { id: 'jardines', name: 'Jardines', zona: 'Envigado', dir: 'Calle 25B Sur #45-75, Envigado', wa: '573045823082' },
     { id: 'laureles', name: 'Laureles', zona: 'Laureles', dir: 'Cra. 78 #35-78', wa: '573013296766' },
-    { id: 'mesa', name: 'Mesa', zona: 'Envigado · Zona 9', dir: 'Cl. 37A Sur #34-13, Zona 9', wa: '573008102321' },
+    { id: 'mesa', name: 'Mesa', zona: 'Envigado · Zona 9', dir: 'Cl. 38A Sur #33-3, Zona 9', wa: '573008102321' },
     { id: 'poblado', name: 'Poblado', zona: 'Mall Piazza Bella', dir: 'Cra. 29D #6A-05, local 107', wa: '573015725858' },
     { id: 'sabaneta', name: 'Sabaneta', zona: 'Sabaneta', dir: 'Cra. 48 #73 Sur 18', wa: '573002214111' }
   ],
