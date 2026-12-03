@@ -3,11 +3,11 @@
 window.RoseData = {
   horario: '8:00 am a 7:00 pm',
   sedes: [
-    { id: 'jardines', name: 'Jardines', zona: 'Envigado', dir: 'Calle 25B Sur #45-75, Envigado', wa: '573045823082' },
-    { id: 'laureles', name: 'Laureles', zona: 'Laureles', dir: 'Cra. 78 #35-78', wa: '573013296766' },
-    { id: 'mesa', name: 'Mesa', zona: 'Envigado · Zona 9', dir: 'Cl. 38A Sur #33-3, Zona 9', wa: '573008102321' },
-    { id: 'poblado', name: 'Poblado', zona: 'Mall Piazza Bella', dir: 'Cra. 29D #6A-05, local 107', wa: '573015725858' },
-    { id: 'sabaneta', name: 'Sabaneta', zona: 'Sabaneta', dir: 'Cra. 48 #73 Sur 18', wa: '573002214111' }
+    { id: 'jardines', name: 'Jardines', ciudad: 'Envigado', zona: 'Envigado', dir: 'Calle 25B Sur #45-75, Envigado', wa: '573045823082' },
+    { id: 'laureles', name: 'Laureles', ciudad: 'Medellín', zona: 'Laureles', dir: 'Cra. 78 #35-78', wa: '573013296766' },
+    { id: 'mesa', name: 'Mesa', ciudad: 'Envigado', zona: 'Envigado · Zona 9', dir: 'Cl. 38A Sur #33-3, Zona 9', wa: '573008102321' },
+    { id: 'poblado', name: 'Poblado', ciudad: 'Medellín', zona: 'Mall Piazza Bella', dir: 'Cra. 29D #6A-05, local 107', wa: '573015725858' },
+    { id: 'sabaneta', name: 'Sabaneta', ciudad: 'Sabaneta', zona: 'Sabaneta', dir: 'Cra. 48 #73 Sur 18', wa: '573002214111' }
   ],
   casa: { id: 'casa', name: 'Rosé en Casa', zona: 'A domicilio · zona Poblado', dir: 'Vamos a tu casa', horario: 'Con cita previa', wa: '573045830353' },
   consulta: "Precio con la asesora",
@@ -743,7 +743,7 @@ window.RoseData = {
     const msg = s.id === 'casa' ? 'Hola, quiero información sobre el servicio a domicilio' : 'Hola, quiero información sobre la sede ' + s.name;
     return 'https://wa.me/' + s.wa + '?text=' + encodeURIComponent(msg);
   },
-  maps(s) { return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Rosé Nails ' + s.dir + ', Medellín'); },
+  maps(s) { return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Rosé Nails ' + s.dir + (s.dir.includes(s.ciudad || 'Medellín') ? '' : ', ' + (s.ciudad || 'Medellín'))); },
   getSaved() { try { return localStorage.getItem('roseNails.sede'); } catch (e) { return null; } },
   save(id) { try { localStorage.setItem('roseNails.sede', id); } catch (e) {} },
   reduced() { return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; },
